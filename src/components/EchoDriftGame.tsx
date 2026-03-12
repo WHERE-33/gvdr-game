@@ -314,7 +314,8 @@ export default function EchoDriftGame() {
           // Echo head
           if (echo.currentIndex < echo.path.length) {
             const ep = echo.path[echo.currentIndex];
-            drawGlow(ctx, ep.x, ep.y, 20, echo.color.replace(")", " / 0.3)").replace("hsl(", "hsla("));
+            const echoGlow = echo.color.replace("hsl(", "hsla(").replace(")", ", 0.3)");
+            drawGlow(ctx, ep.x, ep.y, 20, echoGlow);
             ctx.fillStyle = echo.color;
             ctx.beginPath();
             ctx.arc(ep.x, ep.y, 5, 0, Math.PI * 2);
@@ -352,7 +353,8 @@ export default function EchoDriftGame() {
         // Orbs
         for (const orb of g.orbs) {
           const r = orb.radius + Math.sin(orb.pulse) * 3;
-          drawGlow(ctx, orb.x, orb.y, r * 3, orb.color.replace(")", " / 0.2)").replace("hsl(", "hsla("));
+          const orbGlow = orb.color.replace("hsl(", "hsla(").replace(")", ", 0.2)");
+          drawGlow(ctx, orb.x, orb.y, r * 3, orbGlow);
           ctx.fillStyle = orb.color;
           ctx.shadowColor = orb.color;
           ctx.shadowBlur = 10;
